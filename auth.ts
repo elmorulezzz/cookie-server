@@ -1,5 +1,5 @@
 import { betterAuth } from "better-auth";
-import { openAPI } from "better-auth/plugins";
+import { apiKey, openAPI } from "better-auth/plugins";
 import Database from "bun:sqlite";
 
 export const auth = betterAuth({
@@ -7,5 +7,5 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
-  plugins: [openAPI()],
+  plugins: [openAPI(), apiKey()],
 });
